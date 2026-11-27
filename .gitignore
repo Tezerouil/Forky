@@ -1,0 +1,37 @@
+# Mac filesystem dust
+.DS_Store/
+.DS_Store
+
+# Linux temp files
+*~
+
+# vim
+.*.sw[a-p]
+
+# IntelliJ
+*.iml
+.idea
+!.idea/icon.svg
+
+# Gradle
+!gradle/wrapper/gradle-wrapper.jar
+.gradle
+build
+bin
+
+# Generated Paperweight files and directories
+build-data/dev-imports.txt
+forky-archived-patches/todo
+run
+paper-api
+paper-server
+forky-api/build.gradle.kts
+forky-server/build.gradle.kts
+forky-server/src/minecraft
+
+# Local server tests and artifacts
+test_server/
+*.jar
+*.zip
+*.py
+snbt_test.txt
