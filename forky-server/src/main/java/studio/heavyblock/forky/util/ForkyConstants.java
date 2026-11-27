@@ -26,5 +26,5 @@ public final class ForkyConstants {
     public static final String LINEAR_V2_READ_ONLY_FLAG = "Forky.linear-v2-read-only";
     public static final boolean LINEAR_V2_READ_ONLY = Boolean.getBoolean(LINEAR_V2_READ_ONLY_FLAG) || Boolean.getBoolean("Leaf.linear-v2-read-only");
 
-    public static final String DISABLE_VANILLA_PROFILER_DOCS_URL = "https://www.heavyblock.studio";
+    public static final String DISABLE_VANILLA_PROFILER_DOCS_URL = "https://discord.gg/cZ92tUYyFp";
 }

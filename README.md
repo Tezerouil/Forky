@@ -5,17 +5,21 @@
 
 - **Author / Creator:** Tezerouil (HeavyBlock Studio)
 - **Upstream Base:** Based on Leaf (Winds Studio)
-- **Website:** https://www.heavyblock.studio
+- **Discord:** https://discord.gg/cZ92tUYyFp
+- **Releases:** https://github.com/Tezerouil/Forky/releases
 - **Repository:** https://github.com/Tezerouil/Forky
 
 ---
 
-## Overview and Upstream Lineage
+## Overview and Development
 
 Forky was created by **Tezerouil (HeavyBlock Studio)** on the foundation of **Leaf** (Winds Studio).
 
+Development Note:
+Forky is developed by Tezerouil with AI assistance for codebase modernization, performance profiling, documentation, and refactoring. While AI provided algorithmic guidance and tooling automation, all architectural decisions, code verification, and deployments are directed and tested by the project maintainer.
+
 Upstream lineage:
-Minecraft (Mojang) -> Paper (PaperMC) -> Purpur (PurpurMC) -> Gale (GaleMC) -> Leaf (Winds Studio) -> Forky (Created by Tezerouil / HeavyBlock Studio)
+Minecraft (Mojang) -> Paper (PaperMC) -> Purpur (PurpurMC) -> Gale (GaleMC) -> Leaf (Winds Studio) -> Forky (Created by Tezerouil / HeavyBlock Studio, assisted by AI)
 
 By building on top of this foundation, Forky maintains 100% full compatibility with Paper and Spigot plugins while introducing advanced multithreading, algorithmic optimizations, and hardware vector acceleration.
 

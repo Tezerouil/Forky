@@ -23,7 +23,8 @@ if (!file(".git").exists()) {
          zip from GitHub.
          
          Built Forky jars are available for download at
-         https://www.heavyblock.studio
+         https://github.com/Tezerouil/Forky/releases
+         Discord: https://discord.gg/cZ92tUYyFp
          
          See https://github.com/PaperMC/Paper/blob/main/CONTRIBUTING.md
          for further information on building and modifying Paper forks.

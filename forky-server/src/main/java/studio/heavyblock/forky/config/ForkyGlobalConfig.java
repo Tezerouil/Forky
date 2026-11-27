@@ -32,13 +32,11 @@ public class ForkyGlobalConfig {
         configFile.addComments("config-version", pickStringRegionBased("""
                 Forky Config
 
-                HeavyBlock Studio: https://www.heavyblock.studio
-                Discord: https://discord.heavyblock.fr""",
+                Discord: https://discord.gg/cZ92tUYyFp""",
             """
                 Forky 配置
 
-                HeavyBlock Studio: https://www.heavyblock.studio
-                Discord: https://discord.heavyblock.fr"""));
+                Discord: https://discord.gg/cZ92tUYyFp"""));
 
         // Pre-structure to force order
         structureConfig();
