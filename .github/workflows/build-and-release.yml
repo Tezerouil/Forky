@@ -37,12 +37,15 @@ jobs:
         run: ./gradlew applyAllPatches --stacktrace --no-daemon
 
       - name: Build Paperclip Jar
-        run: ./gradlew createMojmapPaperclipJar --stacktrace --no-daemon
+        run: ./gradlew createPaperclipJar --stacktrace --no-daemon
 
       - name: Locate and Package Artifact
         id: package
         run: |
-          JAR_FILE=$(find forky-server/build/libs -name "forky-paperclip-*-mojmap.jar" -o -name "leaf-paperclip-*-mojmap.jar" | head -n 1)
+          JAR_FILE=$(find forky-server/build/libs -name "*paperclip*.jar" | head -n 1)
+          if [ -z "$JAR_FILE" ]; then
+            JAR_FILE=$(find forky-server/build/libs -name "*.jar" | head -n 1)
+          fi
           if [ -z "$JAR_FILE" ]; then
             echo "Error: Output paperclip jar not found!"
             exit 1

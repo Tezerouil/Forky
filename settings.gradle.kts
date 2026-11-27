@@ -33,9 +33,9 @@ if (!file(".git").exists()) {
     error(errorText)
 }
 
-rootProject.name = "leaf"
+rootProject.name = "forky"
 
-for (name in listOf("leaf-api", "leaf-server")) {
+for (name in listOf("forky-api", "forky-server")) {
     val projName = name.lowercase(Locale.ENGLISH)
     include(projName)
 }
