@@ -34,10 +34,10 @@ jobs:
           git config --global user.name "github-actions[bot]"
 
       - name: Apply patches
-        run: ./gradlew applyAllPatches --stacktrace --no-daemon
+        run: ./gradlew applyAllPatches --stacktrace --no-daemon --no-parallel
 
       - name: Build Paperclip Jar
-        run: ./gradlew createPaperclipJar --stacktrace --no-daemon
+        run: ./gradlew createPaperclipJar --stacktrace --no-daemon --no-parallel
 
       - name: Locate and Package Artifact
         id: package
