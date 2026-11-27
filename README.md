@@ -1,156 +1,143 @@
-<img src="public/image/leaf_banner.png" alt="Leaf">
-<div align="center">
+# Forky
 
-[![Download](https://img.shields.io/badge/releases-blue?label=download&style=for-the-badge&colorA=19201a&colorB=298046)](https://www.leafmc.one/download)⠀
-[![Github Actions Build](https://img.shields.io/github/actions/workflow/status/Winds-Studio/Leaf/build-12111.yml?&style=for-the-badge&colorA=19201a&colorB=298046)](https://github.com/Winds-Studio/Leaf/actions)⠀
-[![Discord](https://img.shields.io/discord/1145991395388162119?label=discord&style=for-the-badge&colorA=19201a&colorB=298046)](https://discord.gg/gfgAwdSEuM)
-[![Docs](https://img.shields.io/badge/leafmc.one/docs/-blue?label=docs&style=for-the-badge&colorA=19201a&colorB=298046)](https://www.leafmc.one/docs/getting-started)
+Forky is a high-performance, multithreaded Minecraft server software built for extreme scale, low latency, and modern server hardware.
 
-**Leaf** is a [Paper](https://papermc.io/) fork designed to be customizable and high-performance.
-</div>
+It is developed and maintained by HeavyBlock Studio.
 
-> [!WARNING]
-> Leaf is a performance-oriented fork. Make sure to take backups **before** switching to it. Everyone is welcome to contribute optimizations or report issues to help us improve.
+Website: https://www.heavyblock.studio
+Repository: https://github.com/Tezerouil/Forky
 
-**English** | [中文](public/readme/README_CN.md)
+---
 
-## 🍃 Features
-- **Based on [Paper](https://papermc.io/)** for generic performance and flexible API
-- **Async** pathfinding, mob spawning and entity tracker
-- **Various optimizations** blending from [other forks](#-credits) and our own
-- **Fully compatible** with Spigot and Paper plugins
-- **Latest dependencies**, keeping all dependencies up-to-date
-- **Allows all characters in usernames**, including Chinese and other characters
-- **Fixes** some Minecraft bugs
-- **Mod Protocols** support
-- **More customized** relying on features of [Purpur](https://github.com/PurpurMC/Purpur)
-- **Linear region file format**, to save disk space
-- **Maintenance friendly**, integrating with [Sentry](https://sentry.io/welcome/) of [Pufferfish](https://github.com/pufferfish-gg/Pufferfish) to easily track all errors coming from your server in extreme detail
-- And more...
+## Overview and Upstream Lineage
 
-## 📈 bStats
-[![bStats Graph Data](https://bstats.org/signatures/server-implementation/Leaf.svg)](https://bstats.org/plugin/server-implementation/Leaf)
+Forky is built on top of a lineage of high-performance Minecraft server software:
 
-## 📫 Contact
-- Discord: [`https://discord.com/invite/gfgAwdSEuM`](https://discord.com/invite/gfgAwdSEuM)
-- QQ Group: `619278377`
+Minecraft (Mojang) -> Paper (PaperMC) -> Purpur (PurpurMC) -> Gale (GaleMC) -> Leaf (Winds Studio) -> Forky (HeavyBlock Studio)
 
-## 📫 Donation
-If you love our work, feel free to donate via our [Open Collective](https://opencollective.com/Winds-Studio) or [Dreeam's AFDIAN](https://afdian.com/a/Dreeam) :)
+By building on top of this foundation, Forky maintains 100% full compatibility with Paper and Spigot plugins while introducing advanced multithreading, algorithmic optimizations, and hardware vector acceleration.
 
-## 📥 Download
-Download Leaf from our [Website](https://www.leafmc.one/download) or get latest build in [GitHub Releases](https://github.com/Winds-Studio/Leaf/releases)
+---
 
-## 📄 Documentation
-Documentation about how to use/configure Leaf: [Leaf Docs](https://www.leafmc.one/docs/getting-started)
+## Architecture and Structure
 
-## 📦 Building
-Building a Paperclip JAR for distribution:
+Forky is structured as a multi-module Gradle project powered by Paperweight:
+
+- **forky-api**: The public API module extending Paper-API and Purpur-API. It provides custom event hooks, TPS metrics APIs, Raytrace Anti-Xray integration interfaces, and Replay Mod support.
+- **forky-server**: The core server engine containing the remapped Minecraft vanilla server, Paper patches, and Forky custom multithreaded systems.
+- **paper-patches**: Modular patch sets applied onto the upstream Paper source base.
+- **minecraft-patches**: Patches applied directly onto Mojang vanilla server classes during the decompilation and remapping pipeline.
+
+---
+
+## Core Optimizations and Systems
+
+### 1. Parallel World Ticking (PWT)
+Vanilla Minecraft and standard Paper servers execute the tick loop of all worlds (Overworld, Nether, The End, and custom dimensions) sequentially on a single thread.
+Forky implements Parallel World Ticking:
+- Each active world ticks concurrently on its own worker thread via dedicated thread factories.
+- Cross-world operations and event dispatching are coordinated by the PWTEventScheduler to prevent race conditions and deadlocks.
+- Utilizes modern multi-core CPUs efficiently, resulting in significantly lower overall MSPT (Milliseconds Per Tick) on multi-world servers.
+
+### 2. Asynchronous Player Data Saving
+- In vanilla Minecraft, writing player NBT files (player.dat) to disk happens on the main thread, causing severe lag spikes during mass disconnects or scheduled autosaves.
+- Forky routes player file serialization and disk I/O through a dedicated low-priority background pool (Forky IO Thread).
+- Server tick time remains stable regardless of the number of players saving data concurrently.
+
+### 3. Asynchronous Chunk Packet Sending
+- Compressing and serializing chunk data for network transmission consumes substantial CPU time when players fly, teleport, or generate new terrain.
+- Forky offloads chunk packet compilation and network dispatch to worker threads (Forky Async Chunk Sender Thread).
+- Utilizes backpressure mechanisms to prevent memory buildup under heavy network loads.
+
+### 4. Multithreaded Entity Tracking
+- Entity tracking in vanilla scales quadratically O(players * entities), which rapidly degrades performance in areas with mob farms or dense player gatherings.
+- Forky splits world entities into configurable chunk slices and computes visibility and motion packets across a thread pool (Forky Async Tracker Thread).
+
+### 5. Asynchronous Mob Pathfinding
+- Mob navigation algorithms (A* pathfinding) are executed asynchronously on a dedicated thread pool (Forky Async Pathfinding).
+- Integrates node evaluator caching to avoid redundant block lookups and collision checks across similar paths.
+
+### 6. Hardware Acceleration and Vectorization (SIMD / FMA)
+- Utilizes Java Vector API and SIMD (Single Instruction, Multiple Data) instructions where supported by the CPU.
+- Supports hardware Fused Multiply-Add (FMA) via -DForky.enableFMA=true for accelerated trigonometric and matrix computations.
+
+### 7. Region File Storage (Linear Format)
+- Supports the modern Linear region file format in addition to standard Anvil MCA files.
+- Linear utilizes Zstandard (zstd) compression to reduce world disk footprints by up to 50% while speeding up chunk load and save times.
+
+### 8. Raytrace Anti-Xray Engine
+- Integrated raytracing engine preventing common xray and freecam cheats by computing line-of-sight occlusion on the server before sending block data to clients.
+
+### 9. Modular Configuration Engine
+- Forky splits settings into clean, modular configuration files:
+  * config/forky-global.yml: Global server settings, thread pool sizes, networking, and experimental flags.
+  * config/forky-world-defaults.yml: World-specific mechanics, mob AI limits, and despawn rules.
+- Fully automated migration from legacy leaf-global.yml configs without administrative overhead.
+
+---
+
+## Building from Source
+
+### Prerequisites
+- JDK 21 or higher installed and set on your PATH.
+- Git configured.
+
+### Compilation Steps
+1. Clone the repository:
 ```bash
-./gradlew applyAllPatches && ./gradlew createMojmapPaperclipJar
+git clone https://github.com/Tezerouil/Forky.git
+cd Forky
 ```
 
-
-## 📦 API
-<details>
-<summary>Click to expand</summary>
-
-### Maven
-```xml
-<repository>
-    <id>leafmc</id>
-    <url>https://maven.leafmc.one/snapshots/</url>
-</repository>
+2. Apply all upstream patches:
+```bash
+./gradlew applyAllPatches
 ```
-```xml
-<dependency>
-    <groupId>cn.dreeam.leaf</groupId>
-    <artifactId>leaf-api</artifactId>
-    <version>1.21.11-R0.1-SNAPSHOT</version>
-    <scope>provided</scope>
-</dependency>
+
+3. Build the distributable Paperclip server JAR:
+```bash
+./gradlew createMojmapPaperclipJar
 ```
-### Gradle
-```kotlin
-repositories {
-  maven {
-    url = uri("https://maven.leafmc.one/snapshots/")
-  }
-}
 
-dependencies {
-    compileOnly("cn.dreeam.leaf:leaf-api:1.21.11-R0.1-SNAPSHOT")
-}
+The resulting distribution JAR will be generated at:
+forky-server/build/libs/forky-paperclip-1.21.11-R0.1-SNAPSHOT-mojmap.jar
 
-java {
-  toolchain.languageVersion.set(JavaLanguageVersion.of(21))
-}
+---
+
+## Running the Server
+
+Start the compiled JAR with modern JVM flags:
+```bash
+java -Xms4G -Xmx4G -XX:+UseG1GC -jar forky-paperclip-1.21.11-R0.1-SNAPSHOT-mojmap.jar --nogui
 ```
-</details>
 
-## ⚖️ License
-Leaf is licensed under various open source licenses from its upstream projects. See [LICENSE.md](LICENSE.md) for full details.
+Recommended optimization flags:
+```bash
+java -Xms8G -Xmx8G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1ReservePercent=15 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -DForky.enableFMA=true -jar forky-paperclip-1.21.11-R0.1-SNAPSHOT-mojmap.jar --nogui
+```
 
-## 📜 Credits
-Thanks to these projects below. Leaf includes some patches taken from them.<br>
-If these excellent projects hadn't existed, Leaf wouldn't have become great.
+---
 
-- [Gale](https://github.com/Dreeam-qwq/Gale) ([Original Repo](https://github.com/GaleMC/Gale))
-- [Pufferfish](https://github.com/pufferfish-gg/Pufferfish)
-- [Purpur](https://github.com/PurpurMC/Purpur)
-- <details>
-    <summary>🍴 Expand to see forks that Leaf takes patches from.</summary>
-    <p>
-      • <a href="https://github.com/KeYiMC/KeYi">KeYi</a> (R.I.P.)
-        <a href="https://github.com/MikuMC/KeYiBackup">(Backup)</a><br>
-      • <a href="https://github.com/etil2jz/Mirai">Mirai</a><br>
-      • <a href="https://github.com/Bloom-host/Petal">Petal</a><br>
-      • <a href="https://github.com/fxmorin/carpet-fixes">Carpet Fixes</a><br>
-      • <a href="https://github.com/Akarin-project/Akarin">Akarin</a><br>
-      • <a href="https://github.com/Cryptite/Slice">Slice</a><br>
-      • <a href="https://github.com/ProjectEdenGG/Parchment">Parchment</a><br>
-      • <a href="https://github.com/LeavesMC/Leaves">Leaves</a><br>
-      • <a href="https://github.com/KaiijuMC/Kaiiju">Kaiiju</a><br>
-      • <a href="https://github.com/PlazmaMC/PlazmaBukkit">Plazma</a><br>
-      • <a href="https://github.com/SparklyPower/SparklyPaper">SparklyPaper</a><br>
-      • <a href="https://github.com/HaHaWTH/Polpot">Polpot</a><br>
-      • <a href="https://github.com/plasmoapp/matter">Matter</a><br>
-      • <a href="https://github.com/LuminolMC/Luminol">Luminol</a><br>
-      • <a href="https://github.com/Gensokyo-Reimagined/Nitori">Nitori</a><br>
-      • <a href="https://github.com/Tuinity/Moonrise">Moonrise</a> (during 1.21.1)<br> 
-      • <a href="https://github.com/Samsuik/Sakura">Sakura</a><br> 
-    </p>
-</details>
+## Commands and Permissions
 
-## 🔥 Special Thanks
+- /forky reload - Reloads Forky configuration files. (Permission: forky.command.forky.reload)
+- /forky version - Displays current Forky version and build information. (Permission: forky.command.forky.version)
+- /forky mspt - Displays detailed Milliseconds Per Tick and TPS diagnostics. (Permission: forky.command.forky.mspt)
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://cloud.swordsman.com.cn/?i8ab42c">
-        <img src="public/image/JiankeServer.jpg" alt="Jianke Cloud Host" width="250">
-      </a>
-      <br>
-      <b>cloud of swordsman | 剑客云</b>
-      <p>If you want to find a cheaper, high performance, stable, lower latency host, then cloud of swordsman is a good choice! Registers and purchases in <a href="https://cloud.swordsman.com.cn/?i8ab42c">here</a>.</p>
-      <p>如果你想找一个低价高性能、低延迟的云服务商，剑客云是个不错的选择！你可以在 <a href="https://cloud.swordsman.com.cn/?i8ab42c">这里</a> 注册。</p>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://www.rainyun.com/NzE2NTc1_">
-        <img src="public/image/RainYun.jpg" alt="雨云" width="250">
-      </a>
-      <br>
-      <b>RainYun | 雨云</b>
-      <p>Global multi-line routing with cloud storage. Refund available within 7 days. Reliable uptime and expert support. RainYun — stable, cost-effective, and ready for fast cloud deployment. Visit <a href="https://www.rainyun.com/NzE2NTc1_">RainYun</a>.</p>
-      <p>国际多线路选择，配套云存储 — 购买服务后七天内不满意可以申请退订，强大的技术支持团队和高在线率客服。雨云云服务器，用稳定和性价比，助力您快速上云。点击前往 <a href="https://www.rainyun.com/NzE2NTc1_">雨云</a>。</p>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <a href="https://www.yourkit.com/">
-        <img src="https://www.yourkit.com/images/yklogo.png" alt="YourKit" width="300">
-      </a>
-      <p>YourKit supports open source projects with innovative and intelligent tools for monitoring and profiling Java and .NET applications. YourKit is the creator of <a href="https://www.yourkit.com/java/profiler/">YourKit Java Profiler</a>, <a href="https://www.yourkit.com/dotnet-profiler/">YourKit .NET Profiler</a>, and <a href="https://www.yourkit.com/youmonitor/">YourKit YouMonitor</a>.</p>
-    </td>
-  </tr>
-</table>
+---
+
+## License and Credits
+
+Forky is licensed under the GPL-3.0 License. See the LICENSE file for details.
+
+Upstream projects and acknowledgments:
+- PaperMC (Paper): https://github.com/PaperMC/Paper
+- PurpurMC (Purpur): https://github.com/PurpurMC/Purpur
+- GaleMC (Gale): https://github.com/GaleMC/Gale
+- Winds Studio (Leaf): https://github.com/Winds-Studio/Leaf
+- SparklyPower (SparklyPaper): https://github.com/SparklyPower/SparklyPaper
+- Pufferfish: https://github.com/pufferfish-gg/Pufferfish
+- Petal: https://github.com/Bloom-host/Petal
+- Slice: https://github.com/Cryptite/Slice
+- Leaves: https://github.com/LeavesMC/Leaves
+- Carpet-Fixes: https://github.com/fxmorin/carpet-fixes

@@ -17,14 +17,21 @@
 !gradle/wrapper/gradle-wrapper.jar
 .gradle
 build
+bin
 
-# Leaf
+# Generated Paperweight files and directories
 build-data/dev-imports.txt
-leaf-archived-patches/todo
+forky-archived-patches/todo
 run
-
-leaf-api/build.gradle.kts
-leaf-server/build.gradle.kts
-leaf-server/src/minecraft
 paper-api
 paper-server
+forky-api/build.gradle.kts
+forky-server/build.gradle.kts
+forky-server/src/minecraft
+
+# Local server tests and artifacts
+test_server/
+*.jar
+*.zip
+*.py
+snbt_test.txt
