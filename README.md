@@ -1,19 +1,21 @@
 # Forky
 
-Forky is a high-performance, multithreaded Minecraft server software built for extreme scale, low latency, and modern server hardware.
+> **Created by Tezerouil (HeavyBlock Studio), based on Leaf.**
+> Forky is a high-performance, multithreaded Minecraft server software engineered for extreme scale, low latency, and modern server hardware.
 
-It is developed and maintained by HeavyBlock Studio.
-
-Website: https://www.heavyblock.studio
-Repository: https://github.com/Tezerouil/Forky
+- **Author / Creator:** Tezerouil (HeavyBlock Studio)
+- **Upstream Base:** Based on Leaf (Winds Studio)
+- **Website:** https://www.heavyblock.studio
+- **Repository:** https://github.com/Tezerouil/Forky
 
 ---
 
 ## Overview and Upstream Lineage
 
-Forky is built on top of a lineage of high-performance Minecraft server software:
+Forky was created by **Tezerouil (HeavyBlock Studio)** on the foundation of **Leaf** (Winds Studio).
 
-Minecraft (Mojang) -> Paper (PaperMC) -> Purpur (PurpurMC) -> Gale (GaleMC) -> Leaf (Winds Studio) -> Forky (HeavyBlock Studio)
+Upstream lineage:
+Minecraft (Mojang) -> Paper (PaperMC) -> Purpur (PurpurMC) -> Gale (GaleMC) -> Leaf (Winds Studio) -> Forky (Created by Tezerouil / HeavyBlock Studio)
 
 By building on top of this foundation, Forky maintains 100% full compatibility with Paper and Spigot plugins while introducing advanced multithreading, algorithmic optimizations, and hardware vector acceleration.
 
