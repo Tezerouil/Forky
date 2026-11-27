@@ -1,10 +1,15 @@
-# Leaf license
+# Forky License
 
-Leaf inherits licenses from upstream projects.
+Forky is open-source software created by Tezerouil (HeavyBlock Studio), based on Leaf (Winds Studio) and Paper (PaperMC).
 
-Paperweight files are licensed under [MIT](https://opensource.org/licenses/MIT) (included in `license/MIT.txt`).
-Patches are licensed under MIT, unless indicated differently in their header (some patches are licensed under [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) (included in `license/GPL-3.0.txt`), [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html) (included in `license/LGPL-3.0.txt`), or [Apache-2.0](https://www.apache.org/licenses/) (included in `license/Apache-2.0.txt`)).
-Certain patches are derived from other projects and retain the original licenses, as noted in the patch header.
-Binaries are licensed under GPL-3.0-only.
+Copyright (c) 2026 HeavyBlock Studio / Tezerouil.
 
-Also see [PaperMC/Paper](https://github.com/PaperMC/Paper), [PaperMC/paperweight](https://github.com/PaperMC/paperweight), and the repositories of other dependencies used by this project for their respective licenses.
+Forky is licensed under the GNU General Public License v3.0 (GPL-3.0).
+Anyone is free to use, modify, distribute, and run this software in accordance with the terms of the GPL-3.0 license.
+
+- Paperweight build files and tooling are licensed under the MIT License.
+- Patches and server implementations retain their upstream open-source licenses (GPL-3.0, LGPL-3.0, MIT, Apache-2.0) as documented in their individual patch headers.
+- Distribution binaries and Paperclip bundles are licensed under GPL-3.0.
+
+See `licenses/GPL-3.0.txt` and `licenses/MIT.txt` for the full license texts.
+Also see [PaperMC/Paper](https://github.com/PaperMC/Paper), [PaperMC/paperweight](https://github.com/PaperMC/paperweight), and upstream repositories for their respective licenses.

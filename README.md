@@ -128,9 +128,13 @@ java -Xms8G -Xmx8G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis
 
 ---
 
-## License and Credits
+## License and Open-Source Rights
 
-Forky is licensed under the GPL-3.0 License. See the LICENSE file for details.
+Forky is open-source software licensed under the GNU General Public License v3.0 (GPL-3.0).
+
+- **Authorship:** Created by Tezerouil (HeavyBlock Studio).
+- **Usage Rights:** Free and open for everyone to use, run, modify, and redistribute on public or private servers in accordance with the terms of the GPL-3.0 license.
+- **License Details:** See the [LICENSE](LICENSE) and [LICENSE.md](LICENSE.md) files.
 
 Upstream projects and acknowledgments:
 - PaperMC (Paper): https://github.com/PaperMC/Paper
