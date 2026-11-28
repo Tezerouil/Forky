@@ -30,7 +30,7 @@ index 859b859d29b637200cf7c9a0bd52d9f712413e3d..0938c1ab06878a62bd734255d1963001
      };
      private final Map<Goal.Flag, WrappedGoal> lockedFlags = new EnumMap<>(Goal.Flag.class);
 -    private final Set<WrappedGoal> availableGoals = new ObjectLinkedOpenHashSet<>();
-+    private final org.dreeam.leaf.util.map.BinaryGoalSet leaf$availableGoals = new org.dreeam.leaf.util.map.BinaryGoalSet(); // Leaf - optimize goal selector
++    private final studio.heavyblock.forky.util.map.BinaryGoalSet leaf$availableGoals = new studio.heavyblock.forky.util.map.BinaryGoalSet(); // Leaf - optimize goal selector
 +    private final Set<WrappedGoal> availableGoals = leaf$availableGoals; // Leaf - optimize goal selector
      private static final Goal.Flag[] GOAL_FLAG_VALUES = Goal.Flag.values(); // Paper - remove streams from GoalSelector
      private final ca.spottedleaf.moonrise.common.set.OptimizedSmallEnumSet<net.minecraft.world.entity.ai.goal.Goal.Flag> goalTypes = new ca.spottedleaf.moonrise.common.set.OptimizedSmallEnumSet<>(Goal.Flag.class); // Paper - remove streams from GoalSelector
@@ -45,7 +45,7 @@ index 859b859d29b637200cf7c9a0bd52d9f712413e3d..0938c1ab06878a62bd734255d1963001
      public boolean hasTasks() {
 -        for (WrappedGoal task : this.availableGoals) {
 +        // Leaf start - optimize goal selector
-+        org.dreeam.leaf.util.map.BinaryGoalSet availableGoals = this.leaf$availableGoals;
++        studio.heavyblock.forky.util.map.BinaryGoalSet availableGoals = this.leaf$availableGoals;
 +        WrappedGoal[] elements = availableGoals.elements();
 +        for (int i = 0, j = availableGoals.size(); i < j; i++) {
 +            WrappedGoal task = elements[i];
@@ -59,7 +59,7 @@ index 859b859d29b637200cf7c9a0bd52d9f712413e3d..0938c1ab06878a62bd734255d1963001
      public void removeGoal(Goal goal) {
 -        for (WrappedGoal wrappedGoal : this.availableGoals) {
 +        // Leaf start - optimize goal selector
-+        org.dreeam.leaf.util.map.BinaryGoalSet availableGoals = this.leaf$availableGoals;
++        studio.heavyblock.forky.util.map.BinaryGoalSet availableGoals = this.leaf$availableGoals;
 +        WrappedGoal[] elements = availableGoals.elements();
 +        for (int i = 0, j = availableGoals.size(); i < j; i++) {
 +            WrappedGoal wrappedGoal = elements[i];
@@ -72,7 +72,7 @@ index 859b859d29b637200cf7c9a0bd52d9f712413e3d..0938c1ab06878a62bd734255d1963001
  
      public void tick() {
 +        // Leaf start - optimize goal selector
-+        final org.dreeam.leaf.util.map.BinaryGoalSet availableGoals = this.leaf$availableGoals;
++        final studio.heavyblock.forky.util.map.BinaryGoalSet availableGoals = this.leaf$availableGoals;
 +        final WrappedGoal[] elements = availableGoals.elements();
 +        final long disabled = this.goalTypes.getBackingSet();
 +        final int elemSize = availableGoals.size();
@@ -174,7 +174,7 @@ index 859b859d29b637200cf7c9a0bd52d9f712413e3d..0938c1ab06878a62bd734255d1963001
  
 -        for (WrappedGoal wrappedGoal : this.availableGoals) {
 +        // Leaf start - optimize goal selector
-+        org.dreeam.leaf.util.map.BinaryGoalSet availableGoals = this.leaf$availableGoals;
++        studio.heavyblock.forky.util.map.BinaryGoalSet availableGoals = this.leaf$availableGoals;
 +        WrappedGoal[] elements = availableGoals.elements();
 +        for (int i = 0, j = availableGoals.size(); i < j; i++) {
 +            WrappedGoal wrappedGoal = elements[i];

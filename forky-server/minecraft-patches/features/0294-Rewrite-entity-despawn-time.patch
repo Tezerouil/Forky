@@ -36,7 +36,7 @@ index 703bf9c2a56b262e2719a1787584de537b8f12e0..c1d24cff2af534edfb9fcc45f3cf2b31
              final Boolean ticketBlockBefore = this.blockTicketUpdates();
              try {
 +                // Leaf start - Rewrite entity despawn time
-+                if (org.dreeam.leaf.config.modules.opt.DespawnTime.proactiveWeakLoading) {
++                if (studio.heavyblock.forky.config.modules.opt.DespawnTime.proactiveWeakLoading) {
 +                    boolean isWeakNow = newVisibility == Visibility.TRACKED;
 +                    boolean wasWeakBefore = oldVisibility == Visibility.TRACKED;
 +
@@ -57,7 +57,7 @@ index 703bf9c2a56b262e2719a1787584de537b8f12e0..c1d24cff2af534edfb9fcc45f3cf2b31
                  LOGGER.warn("Failed to remove entity " + entity + " from entity slices (" + sectionX + "," + sectionZ + ")");
              }
          }
-+        if (org.dreeam.leaf.config.modules.opt.DespawnTime.proactiveWeakLoading) entity.leaf$isWeakLoaded = false; // Leaf - Rewrite entity despawn time
++        if (studio.heavyblock.forky.config.modules.opt.DespawnTime.proactiveWeakLoading) entity.leaf$isWeakLoaded = false; // Leaf - Rewrite entity despawn time
          ((ChunkSystemEntity)entity).moonrise$setSectionX(Integer.MIN_VALUE);
          ((ChunkSystemEntity)entity).moonrise$setSectionY(Integer.MIN_VALUE);
          ((ChunkSystemEntity)entity).moonrise$setSectionZ(Integer.MIN_VALUE);
@@ -104,8 +104,8 @@ index ce0b87d86e5271e3279bcf734c366a0e4dd9800c..0aa9a6ebf9eaa29ed843c31a26dcd3f5
          this.debugSynchronizers.tick(this.server.debugSubscribers());
          profilerFiller.pop();
          this.environmentAttributes().invalidateTickCache();
-+        if (org.dreeam.leaf.config.modules.opt.DespawnTime.proactiveWeakLoading) this.moonrise$getEntityLookup().leaf$tickWeakEntities(); // Leaf - Rewrite entity despawn time
-         if (org.dreeam.leaf.config.modules.async.MultithreadedTracker.enabled) { this.leaf$asyncTracker.onEntitiesTickEnd(); } // Leaf - Multithreaded tracker
++        if (studio.heavyblock.forky.config.modules.opt.DespawnTime.proactiveWeakLoading) this.moonrise$getEntityLookup().leaf$tickWeakEntities(); // Leaf - Rewrite entity despawn time
+         if (studio.heavyblock.forky.config.modules.async.MultithreadedTracker.enabled) { this.leaf$asyncTracker.onEntitiesTickEnd(); } // Leaf - Multithreaded tracker
      }
  
 @@ -1613,6 +1614,8 @@ public class ServerLevel extends Level implements ServerEntityGetter, WorldGenLe
@@ -139,7 +139,7 @@ index c8f49cf10ab9240fcea0508e67ae815aaf33508a..b6df8276b4f8d021a819a01444e30e37
      public int totalEntityAge; // Paper - age-like counter for all entities
 +    private int lastTickTime; // Leaf - Rewrite entity despawn time
      public boolean activatedPriorityReset = false; // Pufferfish - DAB
-     public int activatedPriority = org.dreeam.leaf.config.modules.opt.DynamicActivationofBrain.maximumActivationPrio; // Pufferfish - DAB (golf score)
+     public int activatedPriority = studio.heavyblock.forky.config.modules.opt.DynamicActivationofBrain.maximumActivationPrio; // Pufferfish - DAB (golf score)
      public final io.papermc.paper.entity.activation.ActivationType activationType = io.papermc.paper.entity.activation.ActivationType.activationTypeFor(this); // Paper - EAR 2/tracking ranges
 @@ -386,6 +387,7 @@ public abstract class Entity implements SyncedDataHolder, DebugValueSource, Name
      public boolean isTemporarilyActive;

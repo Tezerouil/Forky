@@ -1,0 +1,21 @@
+[package]
+name = "forky-native"
+version = "1.0.0"
+edition = "2021"
+authors = ["Tezerouil <HeavyBlock Studio>"]
+description = "High-performance native acceleration library for Forky Minecraft Server"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni = { version = "0.21", default-features = false }
+flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
+crc32fast = "1.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

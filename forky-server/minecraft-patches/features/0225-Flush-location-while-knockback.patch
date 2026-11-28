@@ -13,7 +13,7 @@ index 1b8853a9f2df092439fb463c786e3add8344e8a9..70a02ef2a5982e6a4919e04ff4c97a0e
                          this.damageStatsAndHearts(target, f3);
                          this.causeFoodExhaustion(this.level().spigotConfig.combatExhaustion, org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.ATTACK); // CraftBukkit - EntityExhaustionEvent // Spigot - Change to use configurable value
 +                        // Leaf start - Flush location while knockback
-+                        if (org.dreeam.leaf.config.modules.gameplay.Knockback.flushKnockback && this instanceof ServerPlayer player1 && target instanceof ServerPlayer player2) {
++                        if (studio.heavyblock.forky.config.modules.gameplay.Knockback.flushKnockback && this instanceof ServerPlayer player1 && target instanceof ServerPlayer player2) {
 +                            player1.connection.connection.flushChannel();
 +                            player2.connection.connection.flushChannel();
 +                        }
@@ -27,7 +27,7 @@ index 1b8853a9f2df092439fb463c786e3add8344e8a9..70a02ef2a5982e6a4919e04ff4c97a0e
              if (!cancelled) {
 -            ((ServerPlayer)target).connection.send(new ClientboundSetEntityMotionPacket(target));
 +            // Leaf start - Flush location while knockback
-+            if (org.dreeam.leaf.config.modules.gameplay.Knockback.flushKnockback) {
++            if (studio.heavyblock.forky.config.modules.gameplay.Knockback.flushKnockback) {
 +                target.needsSync = true;
 +                net.minecraft.server.level.ChunkMap.TrackedEntity targetTrackedEntity = target.moonrise$getTrackedEntity();
 +                if (targetTrackedEntity != null) {
@@ -45,7 +45,7 @@ index 1b8853a9f2df092439fb463c786e3add8344e8a9..70a02ef2a5982e6a4919e04ff4c97a0e
                      this.damageStatsAndHearts(target, f2);
                      this.causeFoodExhaustion(this.level().spigotConfig.combatExhaustion, org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason.ATTACK); // CraftBukkit - EntityExhaustionEvent // Spigot - Change to use configurable value
 +                    // Leaf start - Flush location while knockback
-+                    if (org.dreeam.leaf.config.modules.gameplay.Knockback.flushKnockback && this instanceof ServerPlayer player1 && target instanceof ServerPlayer player2) {
++                    if (studio.heavyblock.forky.config.modules.gameplay.Knockback.flushKnockback && this instanceof ServerPlayer player1 && target instanceof ServerPlayer player2) {
 +                        player1.connection.connection.flushChannel();
 +                        player2.connection.connection.flushChannel();
 +                    }

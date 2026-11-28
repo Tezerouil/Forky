@@ -13,7 +13,7 @@ index ca3a1304853b8f5f5d303518c2289a0984bd4bcd..1317b7d93cfc5d1b9c4843ece862e940
      ) {
          return !this.isSourceBlockOfThisType(fluidState)
 -            && canHoldAnyFluid(spreadState)
-+            && (spreadState.tagFlag & org.dreeam.leaf.util.BlockMasks.CAN_HOLD_ANY_FLUID) != 0 // Leaf - optimize canHoldAnyFluid
++            && (spreadState.tagFlag & studio.heavyblock.forky.util.BlockMasks.CAN_HOLD_ANY_FLUID) != 0 // Leaf - optimize canHoldAnyFluid
              && canPassThroughWall(direction, level, pos, state, spreadPos, spreadState);
      }
  
@@ -22,7 +22,7 @@ index ca3a1304853b8f5f5d303518c2289a0984bd4bcd..1317b7d93cfc5d1b9c4843ece862e940
  
      private static boolean canHoldFluid(BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
 -        return canHoldAnyFluid(state) && canHoldSpecificFluid(level, pos, state, fluid);
-+        return (state.tagFlag & org.dreeam.leaf.util.BlockMasks.CAN_HOLD_ANY_FLUID) != 0 && canHoldSpecificFluid(level, pos, state, fluid); // Leaf - optimize canHoldAnyFluid
++        return (state.tagFlag & studio.heavyblock.forky.util.BlockMasks.CAN_HOLD_ANY_FLUID) != 0 && canHoldSpecificFluid(level, pos, state, fluid); // Leaf - optimize canHoldAnyFluid
      }
  
      private static boolean canHoldSpecificFluid(BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {

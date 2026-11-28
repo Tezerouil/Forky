@@ -14,7 +14,7 @@ index 2b793c0af8504e43f8710ab037195e677d57f4a8..e4f13a7890d299fa9414e6462f032038
  
      @Override
      public int getTileEntityCount() {
-+        if (org.dreeam.leaf.config.modules.opt.OptimizeBlockEntities.enabled) return world.blockEntityTickers.size(); // Leaf - Optimize block entities count
++        if (studio.heavyblock.forky.config.modules.opt.OptimizeBlockEntities.enabled) return world.blockEntityTickers.size(); // Leaf - Optimize block entities count
          // We don't use the full world block entity list, so we must iterate chunks
          int size = 0;
          for (ChunkHolder playerchunk : ca.spottedleaf.moonrise.common.PlatformHooks.get().getVisibleChunkHolders(this.world)) {

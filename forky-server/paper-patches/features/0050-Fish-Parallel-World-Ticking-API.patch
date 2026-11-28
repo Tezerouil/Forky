@@ -27,7 +27,7 @@ index 8dbf8041587399e63c3099d71df3b7c0cf93c151..aecd9225bb0c4f12dff918d07f864d9c
 +    // Fish start - Parallel World Ticking API
 +    @Override
 +    public boolean isParallelWorldTickingEnabled() {
-+        return org.dreeam.leaf.config.modules.async.SparklyPaperParallelWorldTicking.enabled;
++        return studio.heavyblock.forky.config.modules.async.SparklyPaperParallelWorldTicking.enabled;
 +    }
 +    // Fish end - Parallel World Ticking API
  }

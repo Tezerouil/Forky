@@ -12,7 +12,7 @@ index 2423a6650d8726de19316743c845f75cf96ae08b..c519fe26d5815749195c99a8db790456
  
      @Override
      public double[] getTPS() {
-+        if (org.dreeam.leaf.config.modules.misc.Including5sIngetTPS.enabled) return getTPSIncluding5SecondAverage(); // Leaf - Including 5s in getTPS()
++        if (studio.heavyblock.forky.config.modules.misc.Including5sIngetTPS.enabled) return getTPSIncluding5SecondAverage(); // Leaf - Including 5s in getTPS()
          return this.getServer().getTPS();
      }
  

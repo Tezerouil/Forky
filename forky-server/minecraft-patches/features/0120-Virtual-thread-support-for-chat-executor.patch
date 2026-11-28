@@ -14,7 +14,7 @@ index 689452547c965c150e57110a55e6097e06844b0c..1155ec2dc0954bc31fb04abdc17bed05
  
 -    public final java.util.concurrent.ExecutorService chatExecutor = java.util.concurrent.Executors.newCachedThreadPool(
 -        new com.google.common.util.concurrent.ThreadFactoryBuilder().setDaemon(true).setNameFormat("Async Chat Thread - #%d").setUncaughtExceptionHandler(new net.minecraft.DefaultUncaughtExceptionHandlerWithName(net.minecraft.server.MinecraftServer.LOGGER)).build()); // Paper
-+    public final java.util.concurrent.ExecutorService chatExecutor = org.dreeam.leaf.async.ExecutorFactory.buildChatExecutor(); // Leaf - Virtual thread support for chat executor
++    public final java.util.concurrent.ExecutorService chatExecutor = studio.heavyblock.forky.async.ExecutorFactory.buildChatExecutor(); // Leaf - Virtual thread support for chat executor
      public final ChatDecorator improvedChatDecorator = new io.papermc.paper.adventure.ImprovedChatDecorator(this); // Paper - adventure
  
      public ChatDecorator getChatDecorator() {

@@ -13,7 +13,7 @@ index 6dab07576f079db883f1212d7976a47342571a60..5ff7720f6a9e46c90f73f7af3fc3ef9b
              }
  
 +            // Leaf start - Only tick items at hand
-+            if (org.dreeam.leaf.config.modules.opt.OptimizeItemTicking.onlyTickItemsInHand) {
++            if (studio.heavyblock.forky.config.modules.opt.OptimizeItemTicking.onlyTickItemsInHand) {
 +                this.synchronizeSpecialItemUpdates(this.getMainHandItem());
 +                this.synchronizeSpecialItemUpdates(this.getOffhandItem());
 +            } else {
@@ -37,7 +37,7 @@ index 70a02ef2a5982e6a4919e04ff4c97a0e1281f609..9a480ecbfb1e5075d98a522b3d2cf5b7
  
          this.tickRegeneration();
 +        // Leaf start - Only tick items at hand
-+        if (org.dreeam.leaf.config.modules.opt.OptimizeItemTicking.onlyTickItemsInHand) {
++        if (studio.heavyblock.forky.config.modules.opt.OptimizeItemTicking.onlyTickItemsInHand) {
 +            this.getMainHandItem().inventoryTick(this.level(), this, EquipmentSlot.MAINHAND);
 +            this.getOffhandItem().inventoryTick(this.level(), this, EquipmentSlot.OFFHAND);
 +        } else {

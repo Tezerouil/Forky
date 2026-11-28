@@ -17,7 +17,7 @@ index 362056053164b2e4d682e04058b193c3078fd148..cf1de4750a47e226bbc769d908e2d8c6
  
 -    public static final ExecutorService CONFIGURATION_POOL = Executors.newCachedThreadPool(new ThreadFactoryBuilder().setNameFormat("Configuration Thread #%d")
 -        .setUncaughtExceptionHandler(new DefaultUncaughtExceptionHandler(LOGGER)).build());
-+    public static final ExecutorService CONFIGURATION_POOL = org.dreeam.leaf.async.ExecutorFactory.buildPaperConfigurationPool(); // Leaf - Virtual thread support for paper configuration pool
++    public static final ExecutorService CONFIGURATION_POOL = studio.heavyblock.forky.async.ExecutorFactory.buildPaperConfigurationPool(); // Leaf - Virtual thread support for paper configuration pool
  
      public static final ConfigurationTask.Type TYPE = new ConfigurationTask.Type("paper_event_handling");
  

@@ -20,7 +20,7 @@ index 31ce71305260f082729780d4e8fb4dba557f9883..170d2bac2c280921248c86d266add462
                  writePidFile(path);
              }
  
-+            org.dreeam.leaf.config.LeafConfig.loadConfig(); // Leaf - Leaf config
++            studio.heavyblock.forky.config.ForkyConfig.loadConfig(); // Leaf - Leaf config
 +
              CrashReport.preload();
              if (optionSet.has("jfrProfile")) { // CraftBukkit
@@ -29,7 +29,7 @@ index 31ce71305260f082729780d4e8fb4dba557f9883..170d2bac2c280921248c86d266add462
              Bootstrap.bootStrap();
              Bootstrap.validate();
              Util.startTimerHackThread();
-+            org.dreeam.leaf.config.ConfigModules.loadAfterBootstrap(); // Leaf - Leaf config - post load
++            studio.heavyblock.forky.config.ConfigModules.loadAfterBootstrap(); // Leaf - Leaf config - post load
              Path path1 = Paths.get("server.properties");
              DedicatedServerSettings dedicatedServerSettings = new DedicatedServerSettings(optionSet); // CraftBukkit - CLI argument support
              dedicatedServerSettings.forceSave();
@@ -41,7 +41,7 @@ index b2af6755d55e37eb5cdcb0f78ffcb09854db676f..bc7f2a98442995413fb941c10b13d5d4
              org.spigotmc.WatchdogThread.tick();
              // Paper end
              org.spigotmc.WatchdogThread.hasStarted = true; // Paper
-+            org.dreeam.leaf.config.LeafConfig.regSparkExtraConfig(); // Leaf - Leaf config
++            studio.heavyblock.forky.config.ForkyConfig.regSparkExtraConfig(); // Leaf - Leaf config
              // Paper start - Add onboarding message for initial server start
              if (io.papermc.paper.configuration.GlobalConfiguration.isFirstStart) {
                  LOGGER.info("*************************************************************************************");

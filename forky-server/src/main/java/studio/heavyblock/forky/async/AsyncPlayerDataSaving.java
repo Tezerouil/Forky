@@ -37,21 +37,19 @@ public class AsyncPlayerDataSaving {
 
     public static void init() {
         if (IO_POOL == null) {
+            int poolSize = Math.max(2, Math.min(6, Runtime.getRuntime().availableProcessors() / 2));
             IO_POOL = new ThreadPoolExecutor(
-                1,
-                1,
-                0L, TimeUnit.MILLISECONDS,
+                poolSize,
+                poolSize,
+                60L, TimeUnit.SECONDS,
                 new LinkedBlockingQueue<>(),
                 new com.google.common.util.concurrent.ThreadFactoryBuilder()
                     .setPriority(Thread.NORM_PRIORITY - 2)
-                    .setNameFormat("Forky IO Thread")
+                    .setNameFormat("Forky IO Thread - %d")
                     .setUncaughtExceptionHandler(Util::onThreadException)
                     .build(),
-                new ThreadPoolExecutor.DiscardPolicy()
+                new ThreadPoolExecutor.CallerRunsPolicy()
             );
-        } else {
-            // Temp no-op
-            //throw new IllegalStateException();
         }
     }
 

@@ -34,6 +34,17 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
 
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Rust Native Library
+        run: |
+          cd forky-native
+          cargo build --release
+          cd ..
+          mkdir -p forky-server/src/main/resources/natives/linux
+          cp forky-native/target/release/libforky_native.so forky-server/src/main/resources/natives/linux/
+
       - name: Apply patches
         run: ./gradlew applyAllPatches --stacktrace --no-daemon
 
@@ -43,7 +54,10 @@ jobs:
       - name: Locate and Package Artifact
         id: package
         run: |
-          JAR_FILE=$(find forky-server/build/libs -name "forky-paperclip-*-mojmap.jar" | head -n 1)
+          JAR_FILE=$(find forky-server/build/libs -name "*paperclip*.jar" | head -n 1)
+          if [ -z "$JAR_FILE" ]; then
+            JAR_FILE=$(find forky-server/build/libs -name "*.jar" | head -n 1)
+          fi
           if [ -z "$JAR_FILE" ]; then
             echo "Error: Output paperclip jar not found!"
             exit 1

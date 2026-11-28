@@ -13,7 +13,7 @@ index 7129c5e1920008ac54f3a8ac83f5589396f4e4e9..b4402b7c441daa5a55495603ee31fe74
          private final LongHeapPriorityQueue loadQueue = new LongHeapPriorityQueue(CLOSEST_MANHATTAN_DIST);
  
          private volatile boolean removed;
-+        private final org.dreeam.leaf.async.chunk.AsyncChunkSender asyncSender = org.dreeam.leaf.config.modules.async.AsyncChunkSend.enabled ? new org.dreeam.leaf.async.chunk.AsyncChunkSender() : null; // Leaf - async chunk sender
++        private final studio.heavyblock.forky.async.chunk.AsyncChunkSender asyncSender = studio.heavyblock.forky.config.modules.async.AsyncChunkSend.enabled ? new studio.heavyblock.forky.async.chunk.AsyncChunkSender() : null; // Leaf - async chunk sender
  
          public PlayerChunkLoaderData(final ServerLevel world, final ServerPlayer player) {
              this.world = world;
@@ -51,7 +51,7 @@ index 7129c5e1920008ac54f3a8ac83f5589396f4e4e9..b4402b7c441daa5a55495603ee31fe74
 +                }
 +                // Paper end - PlayerChunkLoadEvent
 +                // Leaf start - Multithreaded tracker
-+                if (org.dreeam.leaf.config.modules.async.MultithreadedTracker.enabled) {
++                if (studio.heavyblock.forky.config.modules.async.MultithreadedTracker.enabled) {
 +                    ca.spottedleaf.moonrise.common.misc.NearbyPlayers.TrackedChunk trackedChunk = chunk.moonrise$getChunkHolder().holderData.nearbyPlayers;
 +                    if (trackedChunk != null) {
 +                        trackedChunk.trackingUpdateCountAtomic.getAndIncrement();
@@ -228,7 +228,7 @@ index 644948d64791d0ffa4166375d0f4419f1ffa214a..342e7f6fbb53966c879b369ffde5fee5
      }
  
 +    // Leaf start - async chunk sender
-+    public static void sendChunk(ServerGamePacketListenerImpl packetListener, ServerLevel level, LevelChunk chunk, org.dreeam.leaf.async.chunk.AsyncChunkSender chunkSender) {
++    public static void sendChunk(ServerGamePacketListenerImpl packetListener, ServerLevel level, LevelChunk chunk, studio.heavyblock.forky.async.chunk.AsyncChunkSender chunkSender) {
 +        final boolean shouldModify = level.chunkPacketBlockController.shouldModify(packetListener.player, chunk);
 +        net.minecraft.world.level.block.entity.BlockEntity[] blockEntities = chunk.blockEntities.values().toArray(new net.minecraft.world.level.block.entity.BlockEntity[0]);
 +        java.util.Map<net.minecraft.world.level.levelgen.Heightmap.Types, long[]> heightmaps = new java.util.EnumMap<>(net.minecraft.world.level.levelgen.Heightmap.Types.class);

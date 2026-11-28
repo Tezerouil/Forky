@@ -32,7 +32,7 @@ index 8d65ed0f74d84026868a1824e3512cc4351f30f8..9e12f50d758af4a22db0135a09608785
                                      )
                                  );
 -                        } else { // Leaf - Multithreaded tracker - diff on change
-+                        } else if (!org.dreeam.leaf.config.modules.opt.ReduceUselessPackets.filterClientboundSetEntityMotionPacket || // Canvas - filter ClientboundSetEntityMotionPacket
++                        } else if (!studio.heavyblock.forky.config.modules.opt.ReduceUselessPackets.filterClientboundSetEntityMotionPacket || // Canvas - filter ClientboundSetEntityMotionPacket
 +                            (this.entity instanceof net.minecraft.world.entity.item.ItemEntity && flag1) ||
 +                            this.entity instanceof net.minecraft.world.entity.projectile.EyeOfEnder ||
 +                            this.entity instanceof net.minecraft.world.entity.animal.squid.Squid ||
@@ -46,7 +46,7 @@ index 8d65ed0f74d84026868a1824e3512cc4351f30f8..9e12f50d758af4a22db0135a09608785
                                      new ClientboundProjectilePowerPacket(abstractHurtingProjectile.getId(), abstractHurtingProjectile.accelerationPower)
                                  )));
 -                            } else {
-+                            } else if (!org.dreeam.leaf.config.modules.opt.ReduceUselessPackets.filterClientboundSetEntityMotionPacket || // Canvas - filter ClientboundSetEntityMotionPacket
++                            } else if (!studio.heavyblock.forky.config.modules.opt.ReduceUselessPackets.filterClientboundSetEntityMotionPacket || // Canvas - filter ClientboundSetEntityMotionPacket
 +                                (this.entity instanceof net.minecraft.world.entity.item.ItemEntity && flag1) ||
 +                                this.entity instanceof net.minecraft.world.entity.projectile.EyeOfEnder ||
 +                                this.entity instanceof net.minecraft.world.entity.animal.squid.Squid ||

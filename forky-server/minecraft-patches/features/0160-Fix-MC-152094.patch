@@ -20,7 +20,7 @@ index b57fcb87498c64aa6ca862e011d22e5b7460c023..7879e5540999340bcf784c16897c6dcd
 -                    )
 -                );
 +                // Leaf start - Fix MC-152094
-+                if (org.dreeam.leaf.config.modules.fixes.MCBugFix.mc152094) {
++                if (studio.heavyblock.forky.config.modules.fixes.MCBugFix.mc152094) {
 +                    EndCityPieces.addHelper(
 +                        pieces,
 +                        EndCityPieces.addShipWithinReferenceBounds(
@@ -43,7 +43,7 @@ index b57fcb87498c64aa6ca862e011d22e5b7460c023..7879e5540999340bcf784c16897c6dcd
          return endCityPiece;
      }
  
-+    private static final ThreadLocal<org.dreeam.leaf.util.@org.jspecify.annotations.Nullable ReferenceBounds> TOWER_BOUNDS = new ThreadLocal<>(); // Leaf - Fix MC-152094
++    private static final ThreadLocal<studio.heavyblock.forky.util.@org.jspecify.annotations.Nullable ReferenceBounds> TOWER_BOUNDS = new ThreadLocal<>(); // Leaf - Fix MC-152094
      public static void startHouseTower(
          StructureTemplateManager structureTemplateManager, BlockPos startPos, Rotation rotation, List<StructurePiece> pieces, RandomSource random
      ) {
@@ -53,9 +53,9 @@ index b57fcb87498c64aa6ca862e011d22e5b7460c023..7879e5540999340bcf784c16897c6dcd
          endCityPiece = addHelper(pieces, addPiece(structureTemplateManager, endCityPiece, new BlockPos(-1, 8, -1), "third_roof", rotation, true));
 -        recursiveChildren(structureTemplateManager, TOWER_GENERATOR, 1, endCityPiece, null, pieces, random);
 +        // Leaf start - Fix MC-152094
-+        if (org.dreeam.leaf.config.modules.fixes.MCBugFix.mc152094) {
++        if (studio.heavyblock.forky.config.modules.fixes.MCBugFix.mc152094) {
 +            try {
-+                TOWER_BOUNDS.set(org.dreeam.leaf.util.ReferenceBounds.around(startPos));
++                TOWER_BOUNDS.set(studio.heavyblock.forky.util.ReferenceBounds.around(startPos));
 +                recursiveChildren(structureTemplateManager, TOWER_GENERATOR, 1, endCityPiece, null, pieces, random);
 +            } finally {
 +                TOWER_BOUNDS.remove();
@@ -80,7 +80,7 @@ index b57fcb87498c64aa6ca862e011d22e5b7460c023..7879e5540999340bcf784c16897c6dcd
 +        int requestedLocalZ,
 +        Rotation rotation,
 +        List<StructurePiece> currentBranchPieces,
-+        org.dreeam.leaf.util.ReferenceBounds referenceBounds
++        studio.heavyblock.forky.util.ReferenceBounds referenceBounds
 +    ) {
 +        // Throw NPE if related vanilla logic changes in future Minecraft versions
 +        java.util.Objects.requireNonNull(referenceBounds);
@@ -102,7 +102,7 @@ index b57fcb87498c64aa6ca862e011d22e5b7460c023..7879e5540999340bcf784c16897c6dcd
 +                return ship;
 +            }
 +        }
-+        org.dreeam.leaf.config.modules.fixes.MCBugFix.LOGGER.warn("Unable to find a valid ship position, end ship will continue to generate anyway.");
++        studio.heavyblock.forky.config.modules.fixes.MCBugFix.LOGGER.warn("Unable to find a valid ship position, end ship will continue to generate anyway.");
 +        return EndCityPieces.addPiece(
 +            structureTemplateManager,
 +            parent,

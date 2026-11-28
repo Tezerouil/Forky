@@ -11,7 +11,7 @@ index 2a7acee6fa224d6853b540de884571315245b065..eab55492d4132731f99af4f3b0266c11
 @@ -1352,6 +1352,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // Paper end
              org.spigotmc.WatchdogThread.hasStarted = true; // Paper
-             org.dreeam.leaf.config.LeafConfig.regSparkExtraConfig(); // Leaf - Leaf config
+             studio.heavyblock.forky.config.ForkyConfig.regSparkExtraConfig(); // Leaf - Leaf config
 +            net.minecraft.world.level.block.Blocks.initPathType(); // Leaf - Cache block state tags
              // Paper start - Add onboarding message for initial server start
              if (io.papermc.paper.configuration.GlobalConfiguration.isFirstStart) {
@@ -39,7 +39,7 @@ index ae57c6f2d1c6f8b756efa77d97fca562b97aef35..0569fcce0de69ac35808989298491c4a
      public static VoxelShape nonClimbableShape(BlockGetter level, BlockPos pos) {
          BlockState blockState = level.getBlockState(pos);
 -        return !blockState.is(BlockTags.CLIMBABLE) && (!(blockState.getBlock() instanceof TrapDoorBlock) || !blockState.getValue(TrapDoorBlock.OPEN))
-+        return ((blockState.tagFlag & (org.dreeam.leaf.util.BlockMasks.TRAP_DOOR_CL_OPEN | org.dreeam.leaf.util.BlockMasks.CLIMBABLE_TAG)) == 0) // Leaf - Cache block state tags
++        return ((blockState.tagFlag & (studio.heavyblock.forky.util.BlockMasks.TRAP_DOOR_CL_OPEN | studio.heavyblock.forky.util.BlockMasks.CLIMBABLE_TAG)) == 0) // Leaf - Cache block state tags
              ? blockState.getCollisionShape(level, pos)
              : Shapes.empty();
      }
@@ -91,7 +91,7 @@ index 47cff92e3244b556ee565b088003abd2784d4341..609a6e340b33a3c2b122b5acd5d1976f
 +            pathType = (byte) net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeFromState(this.asState()).ordinal();
 +        }
 +        public void initTagFlag() {
-+            tagFlag = org.dreeam.leaf.util.BlockMasks.init(asState());
++            tagFlag = studio.heavyblock.forky.util.BlockMasks.init(asState());
 +        }
 +        // Leaf end - Cache block state tags
 +

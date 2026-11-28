@@ -9,10 +9,10 @@ index 6bdb92731c952bbf127e9930093623e172ae1667..4a8b35c3af1d6d867aa1faa3a0d49c56
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -1178,6 +1178,7 @@ public class ServerLevel extends Level implements ServerEntityGetter, WorldGenLe
-     public final org.dreeam.leaf.world.DespawnMap despawnMap = new org.dreeam.leaf.world.DespawnMap(); // Leaf - optimize despawn
-     public final org.dreeam.leaf.world.NatureSpawnChunkMap natureSpawnChunkMap = new org.dreeam.leaf.world.NatureSpawnChunkMap(); // Leaf - optimize mob spawning
-     public final org.dreeam.leaf.world.RandomTickSystem randomTickSystem = new org.dreeam.leaf.world.RandomTickSystem(); // Leaf - optimize random tick
-+    public final org.dreeam.leaf.world.EntityCollisionCache entityCollisionCache = new org.dreeam.leaf.world.EntityCollisionCache(); // Leaf - cache collision list
+     public final studio.heavyblock.forky.world.DespawnMap despawnMap = new studio.heavyblock.forky.world.DespawnMap(); // Leaf - optimize despawn
+     public final studio.heavyblock.forky.world.NatureSpawnChunkMap natureSpawnChunkMap = new studio.heavyblock.forky.world.NatureSpawnChunkMap(); // Leaf - optimize mob spawning
+     public final studio.heavyblock.forky.world.RandomTickSystem randomTickSystem = new studio.heavyblock.forky.world.RandomTickSystem(); // Leaf - optimize random tick
++    public final studio.heavyblock.forky.world.EntityCollisionCache entityCollisionCache = new studio.heavyblock.forky.world.EntityCollisionCache(); // Leaf - cache collision list
      public void tickChunk(LevelChunk chunk, int randomTickSpeed) {
          final net.minecraft.world.level.levelgen.BitRandomSource simpleRandom = this.simpleRandom; // Paper - optimise random ticking // Leaf - Faster random generator - upcasting
          ChunkPos pos = chunk.getPos();
@@ -36,7 +36,7 @@ index 6077a2e0ef872ef3ac99a1ff405ab2d3d0b17e47..7c6b2f0f15d158ef8fd6967db014423a
          }
  
 -        final List<AABB> entityAABBs = new ArrayList<>();
-+        org.dreeam.leaf.world.EntityCollisionCache entityCollisionCache = ((ServerLevel) this.level).entityCollisionCache; // Leaf - cache collision list
++        studio.heavyblock.forky.world.EntityCollisionCache entityCollisionCache = ((ServerLevel) this.level).entityCollisionCache; // Leaf - cache collision list
          ca.spottedleaf.moonrise.patches.collisions.CollisionUtil.getEntityHardCollisions(
 -            this.level, (Entity)(Object)this, initialCollisionBox, entityAABBs, 0, null
 +            this.level, (Entity)(Object)this, initialCollisionBox, entityCollisionCache.entityAABBs(), 0, null // Leaf - cache collision list

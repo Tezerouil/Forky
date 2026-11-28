@@ -35,7 +35,7 @@ index 40bcc05e7e27344e27a68a70666767cb0b17b0ea..58422afa2d0d03c88d30fcf105ec6cf2
  
 +    // Leaf start - Old Blast Protection explosion knockback
 +    private static double getExplosionKnockback(Entity entity, double velocity, double knockbackResistance) {
-+        if (!org.dreeam.leaf.config.modules.gameplay.Knockback.oldBlastProtectionKnockbackBehavior) {
++        if (!studio.heavyblock.forky.config.modules.gameplay.Knockback.oldBlastProtectionKnockbackBehavior) {
 +            return velocity * (1.0 - knockbackResistance);
 +        }
 +

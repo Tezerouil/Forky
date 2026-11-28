@@ -52,7 +52,7 @@ index 007465359f17db22dfea93a1f2148250d4b06419..f557c7ded5ba929baf629674a399de95
      }
  
 @@ -1515,7 +1516,6 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
-         ((org.dreeam.leaf.util.list.BlockEntityTickersList) this.blockEntityTickers).removeMarkedEntries(); // SparklyPaper - optimize block entity removals
+         ((studio.heavyblock.forky.util.list.BlockEntityTickersList) this.blockEntityTickers).removeMarkedEntries(); // SparklyPaper - optimize block entity removals
  
          this.tickingBlockEntities = false;
 -        this.spigotConfig.currentPrimedTnt = 0; // Spigot

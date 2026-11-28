@@ -1,0 +1,54 @@
+# Paper World Defaults for 500 Players High Capacity
+_version: 31
+
+anticheat:
+  anti-xray:
+    enabled: true
+    engine-mode: 1
+    max-block-height: 64
+    update-radius: 2
+
+chunks:
+  auto-save-interval: 6000
+  max-auto-save-chunks-per-tick: 12
+  prevent-moving-into-unloaded-chunks: true
+
+entities:
+  behavior:
+    disable-chest-cat-detection: true
+    spawner-nerfed-mobs-should-jump: false
+  spawning:
+    all-chunks-are-slime-chunks: false
+    per-player-mob-spawns: true
+    spawn-limits:
+      monsters: 24
+      creatures: 5
+      ambient: 1
+      axolotls: 2
+      underground_water_creature: 2
+      water_ambient: 1
+      water_creatures: 2
+    ticks-per-spawn:
+      monster: 2
+      creature: 10
+      ambient: 20
+      axolotls: 20
+      underground_water_creature: 20
+      water_ambient: 20
+      water_creature: 20
+
+environment:
+  optimize-explosions: true
+
+tick-rates:
+  sensor:
+    villager:
+      secondarypoisensor: 80
+      nearestbedsensor: 80
+      villagerbabiessensor: 40
+      playersensor: 40
+      nearestlivingentitysensor: 40
+  behavior:
+    villager:
+      validatenearbypoi: 80
+      acquirepoi: 120

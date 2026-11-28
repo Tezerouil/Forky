@@ -13,7 +13,7 @@ index f0bfd55be864e767c2460e1aa7e7a6b15736dd59..6077a2e0ef872ef3ac99a1ff405ab2d3
      private int remainingFireTicks;
      public boolean wasTouchingWater;
 -    protected Object2DoubleMap<TagKey<Fluid>> fluidHeight = new Object2DoubleArrayMap<>(2);
-+    protected Object2DoubleMap<TagKey<Fluid>> fluidHeight = new org.dreeam.leaf.util.map.FluidHeightMap(); // Leaf - Replace fluid height map
++    protected Object2DoubleMap<TagKey<Fluid>> fluidHeight = new studio.heavyblock.forky.util.map.FluidHeightMap(); // Leaf - Replace fluid height map
      protected boolean wasEyeInWater;
      // Leaf start - Optimize isEyeInFluid
      // Remove original field since plugin should not direct access to it, and able to

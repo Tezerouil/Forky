@@ -13,8 +13,8 @@ index 081ca42b6a6644eb8c2b5ac9105fecf8ad39d501..8883d942b9c03982bd853ba5f90eb91f
                  }
                  // Leaves end - protocol core
 +                // Leaf start - Protocol core
-+                if (value instanceof org.dreeam.leaf.protocol.LeafCustomPayload payload) {
-+                    org.dreeam.leaf.protocol.Protocols.write(buffer, payload);
++                if (value instanceof studio.heavyblock.forky.protocol.ForkyCustomPayload payload) {
++                    studio.heavyblock.forky.protocol.Protocols.write(buffer, payload);
 +                    return;
 +                }
 +                // Leaf end - Protocol core
@@ -29,7 +29,7 @@ index b10d4385c73c0f7566b0ee9ed387c47b7ce3f812..2a7acee6fa224d6853b540de88457131
          profilerFiller.popPush("server gui refresh");
  
          org.leavesmc.leaves.protocol.core.LeavesProtocolManager.handleTick(tickCount); // Leaves - protocol
-+        org.dreeam.leaf.protocol.Protocols.tickServer(this); // Leaf - Protocol core
++        studio.heavyblock.forky.protocol.Protocols.tickServer(this); // Leaf - Protocol core
  
          for (Runnable runnable : this.tickables) {
              runnable.run();
@@ -41,7 +41,7 @@ index 1a023728f09adee06189d0f869aeb07ce6bec924..6dab07576f079db883f1212d7976a473
              }
          }
          // Purpur end - Ridables
-+        org.dreeam.leaf.protocol.Protocols.tickPlayer(this); // Leaf - Protocol core
++        studio.heavyblock.forky.protocol.Protocols.tickPlayer(this); // Leaf - Protocol core
      }
  
      private void updatePlayerAttributes() {
@@ -55,7 +55,7 @@ index 655f1af6d27f320bad3a8d89cf9dc686f8684440..f919f11f5aaf3c0c80869cfa08521b2c
  
 +        // Leaf start - Protocol core
 +        if (this instanceof ServerGamePacketListenerImpl gamePacketListener) {
-+            org.dreeam.leaf.protocol.Protocols.handle(gamePacketListener.player, discardedPayload);
++            studio.heavyblock.forky.protocol.Protocols.handle(gamePacketListener.player, discardedPayload);
 +        }
 +        // Leaf end - Protocol core
 +
@@ -70,7 +70,7 @@ index d4eefa2d1fa004e212e9b16093c92b6635a671bf..284940e73feb577c28848fa5cce2c541
          // Paper end - Fix kick event leave message not being sent
          org.purpurmc.purpur.task.BossBarTask.removeFromAll(player.getBukkitEntity()); // Purpur - Implement TPSBar
          org.leavesmc.leaves.protocol.core.LeavesProtocolManager.handlePlayerLeave(player); // Leaves - protocol
-+        org.dreeam.leaf.protocol.Protocols.disconnected(player); // Leaf - Protocol core
++        studio.heavyblock.forky.protocol.Protocols.disconnected(player); // Leaf - Protocol core
          net.minecraft.server.network.ServerGamePacketListenerImpl.afkCooldown.remove(player.getBukkitEntity().getUniqueId()); // Leaf - Improve Purpur AFK system
          ServerLevel serverLevel = player.level();
          player.awardStat(Stats.LEAVE_GAME);

@@ -52,7 +52,7 @@ index 56dd9ff0bd35a7d20ef0aa8b465708029b01bea9..81b60e5f6ed263e8bfabd673e3b0fb74
      @Override
      public void trackWaypoint(WaypointTransmitter waypoint) {
 +        if (!this.locatorBarEnabled) return; // Paper - optimize ServerWaypointManager with locator bar disabled
-         if (org.dreeam.leaf.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot track waypoints off-main"); // Leaf - SparklyPaper - parallel world ticking
+         if (studio.heavyblock.forky.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot track waypoints off-main"); // Leaf - SparklyPaper - parallel world ticking
          this.waypoints.add(waypoint);
  
 @@ -39,6 +42,7 @@ public class ServerWaypointManager implements WaypointManager<WaypointTransmitte
@@ -60,7 +60,7 @@ index 56dd9ff0bd35a7d20ef0aa8b465708029b01bea9..81b60e5f6ed263e8bfabd673e3b0fb74
      @Override
      public void updateWaypoint(WaypointTransmitter waypoint) {
 +        if (!this.locatorBarEnabled) return; // Paper - optimize ServerWaypointManager with locator bar disabled
-         if (org.dreeam.leaf.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot update waypoints off-main"); // Leaf - SparklyPaper - parallel world ticking
+         if (studio.heavyblock.forky.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot update waypoints off-main"); // Leaf - SparklyPaper - parallel world ticking
          if (this.waypoints.contains(waypoint)) {
              Map<ServerPlayer, WaypointTransmitter.Connection> map = Tables.transpose(this.connections).row(waypoint);
 @@ -63,6 +67,7 @@ public class ServerWaypointManager implements WaypointManager<WaypointTransmitte
@@ -68,7 +68,7 @@ index 56dd9ff0bd35a7d20ef0aa8b465708029b01bea9..81b60e5f6ed263e8bfabd673e3b0fb74
  
      public void addPlayer(ServerPlayer player) {
 +        if (!this.locatorBarEnabled) return; // Paper - optimize ServerWaypointManager with locator bar disabled
-         if (org.dreeam.leaf.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot add player to waypoints off-main"); // Leaf - SparklyPaper - parallel world ticking
+         if (studio.heavyblock.forky.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot add player to waypoints off-main"); // Leaf - SparklyPaper - parallel world ticking
          this.players.add(player);
  
 @@ -76,6 +81,7 @@ public class ServerWaypointManager implements WaypointManager<WaypointTransmitte
@@ -76,13 +76,13 @@ index 56dd9ff0bd35a7d20ef0aa8b465708029b01bea9..81b60e5f6ed263e8bfabd673e3b0fb74
  
      public void updatePlayer(ServerPlayer player) {
 +        if (!this.locatorBarEnabled) return; // Paper - optimize ServerWaypointManager with locator bar disabled
-         if (org.dreeam.leaf.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot update player for waypoints off-main"); // Leaf - SparklyPaper - parallel world ticking
+         if (studio.heavyblock.forky.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot update player for waypoints off-main"); // Leaf - SparklyPaper - parallel world ticking
          Map<WaypointTransmitter, WaypointTransmitter.Connection> map = this.connections.row(player);
          SetView<WaypointTransmitter> set = Sets.difference(this.waypoints, map.keySet());
 @@ -101,11 +107,13 @@ public class ServerWaypointManager implements WaypointManager<WaypointTransmitte
  
      public void breakAllConnections() {
-         if (org.dreeam.leaf.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot break all waypoint connections off-main"); // Leaf - SparklyPaper - parallel world ticking
+         if (studio.heavyblock.forky.config.modules.async.SparklyPaperParallelWorldTicking.enabled) ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot break all waypoint connections off-main"); // Leaf - SparklyPaper - parallel world ticking
 +        if (!this.locatorBarEnabled && this.connections.isEmpty()) return; // Paper - optimize ServerWaypointManager with locator bar disabled
          this.connections.values().forEach(WaypointTransmitter.Connection::disconnect);
          this.connections.clear();
@@ -90,7 +90,7 @@ index 56dd9ff0bd35a7d20ef0aa8b465708029b01bea9..81b60e5f6ed263e8bfabd673e3b0fb74
  
      public void remakeConnections(WaypointTransmitter waypoint) {
 +        if (!this.locatorBarEnabled) return; // Paper - optimize ServerWaypointManager with locator bar disabled
-         if (org.dreeam.leaf.config.modules.async.SparklyPaperParallelWorldTicking.enabled) { ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot remake waypoint connections off-main"); } // Leaf - SparklyPaper - parallel world ticking
+         if (studio.heavyblock.forky.config.modules.async.SparklyPaperParallelWorldTicking.enabled) { ca.spottedleaf.moonrise.common.util.TickThread.ensureTickThread(this.level, "Cannot remake waypoint connections off-main"); } // Leaf - SparklyPaper - parallel world ticking
          for (ServerPlayer serverPlayer : this.players) {
              this.createConnection(serverPlayer, waypoint);
 @@ -116,8 +124,11 @@ public class ServerWaypointManager implements WaypointManager<WaypointTransmitte

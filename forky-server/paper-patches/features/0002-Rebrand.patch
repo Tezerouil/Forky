@@ -588,7 +588,7 @@ index 9323383f7d1226d887fc9219354ac9613204cbc2..900a50ed18e931cd090d970634fa2772
      @Override
      public com.destroystokyo.paper.util.VersionFetcher getVersionFetcher() {
 -        return new com.destroystokyo.paper.PaperVersionFetcher();
-+        return new org.dreeam.leaf.version.LeafVersionFetcher(); // Leaf - Rebrand
++        return new studio.heavyblock.forky.version.ForkyVersionFetcher(); // Leaf - Rebrand
      }
  
      @Override

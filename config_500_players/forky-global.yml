@@ -1,0 +1,102 @@
+# Forky Server 500-Player Tuned Configuration
+# Designed for AMD Ryzen 9 5900X (8+ vCPUs, 12 GB RAM)
+# Target: 500 Concurrent Players with stable 20 TPS
+
+config-version: '3.0'
+
+###########
+#  ASYNC  #
+###########
+async:
+  # Makes chunk packet preparation and sending asynchronous.
+  # Essential for 500 players moving and loading chunks simultaneously.
+  async-chunk-send:
+    enabled: true
+
+  # Asynchronous mob spawning calculations offloads heavy spawn candidate math.
+  async-mob-spawning:
+    enabled: true
+
+  # Multithreaded pathfinding for mob navigation.
+  async-pathfinding:
+    enabled: true
+    max-threads: 4
+    keepalive: 60
+    queue-size: 2048
+    reject-policy: CALLER_RUNS
+
+  # Saves player NBT data (.dat) in the background.
+  # Eliminates lag spikes on mass disconnects or scheduled autosaves.
+  async-playerdata-save:
+    enabled: true
+
+  # Asynchronously computes entity visibility for all players.
+  # Critical when hundreds of players are in close proximity.
+  async-entity-tracker:
+    enabled: true
+    threads: 4
+
+  # Parallel World Ticking: ticks Overworld, Nether, and End on separate CPU cores.
+  parallel-world-ticking:
+    enabled: true
+    threads: 4
+    log-container-creation-stacktraces: false
+    disable-hard-throw: false
+    async-unsafe-read-handling: DISABLED
+
+#################
+#  PERFORMANCE  #
+#################
+performance:
+  # Dynamic Activation of Brain: throttles brain AI for mobs far from players.
+  dab:
+    enabled: true
+    dont-enable-if-in-water: true
+    start-distance: 10
+    max-tick-freq: 20
+    activation-dist-mod: 8
+    blacklisted-entities:
+      - villager
+      - axolotl
+      - hoglin
+      - zombified_piglin
+      - goat
+
+  # Optimizes player movement validation to save tick time.
+  optimize-player-movement: true
+
+  # Fast despawn and spawn candidate filtering.
+  optimize-mob-despawn: true
+  optimize-mob-spawning: true
+  skip-ai-for-non-aware-mob: true
+
+  # Reduces redundant packet bandwidth.
+  reduce-packets:
+    reduce-entity-move-packets: true
+    reduce-entity-motion-packets: true
+
+  # Uses Netty lazyExecute to prevent thread wakeups during packet dispatch.
+  OptimizeNonFlushPacketSending: true
+
+  # Modern Java 21+ Virtual Threads for I/O and auth tasks.
+  use-virtual-thread:
+    async-chat-executor: true
+    download-pool: true
+    auth-pool: true
+    paper-configuration-pool: true
+
+##########
+#  MISC  #
+##########
+misc:
+  # Linear V2 region format: uses ZSTD compression, saves ~50% disk I/O and storage.
+  region-format:
+    format-name: LINEAR_V2
+    compress-level: 6
+    io-thread-count: 4
+    linear-use-virtual-thread: true
+  
+  including-5s-in-get-tps: true
+  rebrand:
+    server-mod-name: Forky
+    server-gui-name: Forky Console
